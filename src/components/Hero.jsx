@@ -68,6 +68,7 @@ export default function Hero() {
 
               <a
                 href={encodeURI(personalInfo.resumeUrl)}
+                download="Kevin_Ehab_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors text-sm sm:text-base"

@@ -2,18 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function OrbitingAvatar() {
-  const [imgSrc, setImgSrc] = useState(personalInfo.avatar || '/kevin.jpg');
+  const defaultAvatar = `${import.meta.env.BASE_URL}kevin.jpg`;
+  const [imgSrc, setImgSrc] = useState(personalInfo.avatar || defaultAvatar);
 
   useEffect(() => {
-    setImgSrc(personalInfo.avatar || '/kevin.jpg');
-  }, [personalInfo.avatar]);
+    setImgSrc(personalInfo.avatar || defaultAvatar);
+  }, [personalInfo.avatar, defaultAvatar]);
 
-  // Resilient image loading: tries avatar -> /kevin.jpg -> /Kevin .jpg -> fallback
+  // Resilient image loading
   const handleImageError = () => {
-    if (imgSrc !== '/kevin.jpg') {
-      setImgSrc('/kevin.jpg');
-    } else if (imgSrc !== '/Kevin .jpg') {
-      setImgSrc('/Kevin .jpg');
+    if (imgSrc !== defaultAvatar) {
+      setImgSrc(defaultAvatar);
     } else {
       setImgSrc('https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop');
     }

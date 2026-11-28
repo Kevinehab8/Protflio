@@ -13,8 +13,8 @@ export const personalInfo = {
   location: "Cairo-Egypt",
   github: "https://github.com",
   linkedin: "https://linkedin.com",
-  resumeUrl: "/Kevin Ehab Cv.pdf",
-  avatar: "/kevin.jpg",
+  resumeUrl: `${import.meta.env.BASE_URL}Kevin Ehab Cv.pdf`,
+  avatar: `${import.meta.env.BASE_URL}kevin.jpg`,
   web3formsKey: "ef48e4ba-26a3-4cc8-af82-3713c763ffe4",
   availability: "Available for Freelance & Full-Time Opportunities"
 };
