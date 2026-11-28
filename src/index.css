@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Custom modern scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0f1d;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3b82f6;
+  }
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Glow effects */
+.glow-blue {
+  box-shadow: 0 0 35px -5px rgba(59, 130, 246, 0.25);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 35px -5px rgba(6, 182, 212, 0.25);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #60a5fa 0%, #a855f7 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* True 3D Orbit Animations (Front & Behind Photo) */
+@keyframes orbit3d {
+  0% {
+    transform: translate3d(0, 70px, 100px) scale(1.15);
+    z-index: 30;
+    opacity: 1;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.3));
+  }
+  12.5% {
+    transform: translate3d(124px, 49px, 70px) scale(1.08);
+    z-index: 30;
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(175px, 0px, 0px) scale(0.96);
+    z-index: 30;
+    opacity: 0.95;
+  }
+  25.01% {
+    z-index: 5;
+  }
+  37.5% {
+    transform: translate3d(124px, -49px, -70px) scale(0.85);
+    z-index: 5;
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(0, -70px, -100px) scale(0.76);
+    z-index: 5;
+    opacity: 0.65;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+  }
+  62.5% {
+    transform: translate3d(-124px, -49px, -70px) scale(0.85);
+    z-index: 5;
+    opacity: 0.8;
+  }
+  74.99% {
+    z-index: 5;
+  }
+  75% {
+    transform: translate3d(-175px, 0px, 0px) scale(0.96);
+    z-index: 30;
+    opacity: 0.95;
+  }
+  87.5% {
+    transform: translate3d(-124px, 49px, 70px) scale(1.08);
+    z-index: 30;
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 70px, 100px) scale(1.15);
+    z-index: 30;
+    opacity: 1;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.3));
+  }
+}
+
+@keyframes orbit3d-mobile {
+  0% {
+    transform: translate3d(0, 48px, 60px) scale(1.08);
+    z-index: 30;
+    opacity: 1;
+  }
+  12.5% {
+    transform: translate3d(78px, 34px, 45px) scale(1.03);
+    z-index: 30;
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(112px, 0px, 0px) scale(0.92);
+    z-index: 30;
+    opacity: 0.95;
+  }
+  25.01% {
+    z-index: 5;
+  }
+  37.5% {
+    transform: translate3d(78px, -34px, -45px) scale(0.82);
+    z-index: 5;
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(0, -48px, -60px) scale(0.74);
+    z-index: 5;
+    opacity: 0.65;
+  }
+  62.5% {
+    transform: translate3d(-78px, -34px, -45px) scale(0.82);
+    z-index: 5;
+    opacity: 0.8;
+  }
+  74.99% {
+    z-index: 5;
+  }
+  75% {
+    transform: translate3d(-112px, 0px, 0px) scale(0.92);
+    z-index: 30;
+    opacity: 0.95;
+  }
+  87.5% {
+    transform: translate3d(-78px, 34px, 45px) scale(1.03);
+    z-index: 30;
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 48px, 60px) scale(1.08);
+    z-index: 30;
+    opacity: 1;
+  }
+}
+
+.orbit-3d-item {
+  animation: orbit3d 12s linear infinite;
+  will-change: transform, opacity, z-index;
+}
+
+@media (max-width: 640px) {
+  .orbit-3d-item {
+    animation-name: orbit3d-mobile;
+  }
+}
+
+.group-orbit:hover .orbit-3d-item {
+  animation-play-state: paused;
+}
+
+
+
