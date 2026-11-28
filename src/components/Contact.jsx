@@ -34,7 +34,7 @@ export default function Contact() {
     setStatus('sending');
     setErrorMessage('');
 
-    // Method 1: If Web3Forms Access Key is provided in portfolioData.js, send 100% silently in background!
+    // Method 1: If Web3Forms Access Key is provided in portfolioData.js, send in background
     if (personalInfo.web3formsKey && personalInfo.web3formsKey.trim() !== '') {
       try {
         const response = await fetch('https://api.web3forms.com/submit', {
@@ -60,15 +60,19 @@ export default function Contact() {
           setTimeout(() => setStatus(null), 8000);
           return;
         } else {
-          throw new Error(data.message || 'Failed to deliver message');
+          throw new Error(data.message || 'Web3Forms API rejected the message');
         }
       } catch (err) {
         console.error('Web3Forms background send error:', err);
-        // Fall through to direct Gmail Compose if API fails
+        setStatus('error');
+        setErrorMessage(
+          err.message || 'Could not deliver message automatically. Please send via Gmail or WhatsApp below.'
+        );
+        return;
       }
     }
 
-    // Method 2: Direct Gmail Composer Fallback (Always 100% reliable)
+    // Method 2: Direct Gmail Composer Fallback (if no key is provided)
     const subject = encodeURIComponent(`Portfolio Message: ${formData.subject}`);
     const body = encodeURIComponent(
       `Hello Eng. Kevin,\n\nName: ${formData.name}\nEmail: ${formData.email}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`
@@ -80,7 +84,6 @@ export default function Contact() {
       : `https://mail.google.com/mail/?view=cm&fs=1&to=${personalInfo.email}&su=${subject}&body=${body}`;
 
     window.open(mailUrl, '_blank');
-
     setStatus('success');
     setFormData({ name: '', email: '', subject: '', message: '' });
     setTimeout(() => setStatus(null), 8000);
@@ -266,11 +269,34 @@ export default function Contact() {
 
               {/* Error Notification */}
               {status === 'error' && (
-                <div className="mb-6 p-4 rounded-xl bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs sm:text-sm flex items-start gap-2.5">
-                  <AlertCircle size={20} className="text-amber-600 shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-bold block">Notice</span>
-                    <span>{errorMessage}</span>
+                <div className="mb-6 p-4 rounded-xl bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs sm:text-sm flex flex-col gap-2.5">
+                  <div className="flex items-start gap-2.5">
+                    <AlertCircle size={20} className="text-amber-600 shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold block">Delivery Notice</span>
+                      <span>{errorMessage}</span>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-2 pt-1 pl-7">
+                    <a
+                      href={`mailto:${personalInfo.email}?subject=${encodeURIComponent(
+                        formData.subject ? `Portfolio: ${formData.subject}` : 'Portfolio Inquiry'
+                      )}&body=${encodeURIComponent(
+                        `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+                      )}`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+                    >
+                      <Mail size={13} />
+                      <span>Send directly via Email App</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleSendViaWhatsApp}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors"
+                    >
+                      <MessageSquare size={13} />
+                      <span>Send via WhatsApp</span>
+                    </button>
                   </div>
                 </div>
               )}
