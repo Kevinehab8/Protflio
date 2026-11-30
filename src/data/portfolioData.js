@@ -90,7 +90,7 @@ export const projects = [
     description: "Developed a specialized, full-stack custom label printing system deployed for the 'Gravity' team. Designed a robust server architecture that integrates seamlessly with Brother TD-2030A and XPrinter hardware devices to generate real-time operational labels, featuring a tailored UI/UX to streamline workflow and eliminate operational errors.",
     image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop",
     tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Hardware API", "Git"],
-    liveUrl: "#",
+    liveUrl: "https://x-printer.vercel.app/",
     githubUrl: "#",
     featured: true,
   },
