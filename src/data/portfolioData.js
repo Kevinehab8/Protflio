@@ -112,7 +112,7 @@ export const projects = [
     description: "Developed a high-performance frontend web application dedicated to managing customer bookings and automated bracelet printing at Gravity Code branches. Created an intuitive, fast-loading user interface designed to handle peak-hour traffic, ensuring a seamless checkout and check-in experience across operational desktop counters and touchscreen kiosks.",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop",
     tech: ["React.js", "JavaScript (ES6+)", "HTML5", "CSS3", "Responsive Design"],
-    liveUrl: "#",
+    liveUrl: "https://gravity-booking-khaki.vercel.app/",
     githubUrl: "#",
     featured: false,
   },
