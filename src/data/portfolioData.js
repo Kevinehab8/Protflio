@@ -101,7 +101,7 @@ export const projects = [
     description: "A comprehensive Facebook-inspired social networking platform. Features user profile management, friend request system (Add/Accept Friends), interactive newsfeed with real-time posts, likes, comment threads, and post-sharing capabilities with responsive modern UI.",
     image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1200&auto=format&fit=crop",
     tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "JWT Auth"],
-    liveUrl: "#",
+    liveUrl: "https://social-app-five-phi.vercel.app/",
     githubUrl: "#",
     featured: true,
   },
